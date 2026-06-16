@@ -1,0 +1,224 @@
+---
+en:
+  activemodel:
+    attributes:
+      debate:
+        category_id: Category
+        closed_at: Closed at
+        conclusions: Conclusions
+        decidim_category_id: Category
+        description: Description
+        end_time: Ends at
+        information_updates: Information updates
+        instructions: Instructions to participate
+        scope_id: Scope
+        start_time: Starts at
+        title: Title
+        user_group_id: Create discussion as
+    models:
+      decidim/debates/close_debate_event: Discussion closed
+      decidim/debates/create_debate_event: Discussion
+      decidim/debates/creation_disabled_event: Discussions disabled
+      decidim/debates/creation_enabled_event: Discussions creation enabled
+  activerecord:
+    models:
+      decidim/debates/debate:
+        one: Discussion
+        other: Discussions
+  decidim:
+    components:
+      debates:
+        actions:
+          comment: Comment
+          create: Create
+          endorse: Endorse
+        name: Discussions
+        settings:
+          global:
+            announcement: Announcement
+            comments_enabled: Comments enabled
+            comments_max_length: Comments max length (Leave 0 for default value)
+            scope_id: Scope
+            scopes_enabled: Scopes enabled
+          step:
+            announcement: Announcement
+            comments_blocked: Comments blocked
+            creation_enabled: Participants can create discussions
+            endorsements_blocked: Endorsements blocked
+            endorsements_enabled: Endorsements enabled
+    debates:
+      actions:
+        close: Close
+        confirm_destroy: Are you sure?
+        destroy: Delete
+        edit: Edit
+        new: New discussion
+        title: Actions
+      admin:
+        debate_closes:
+          edit:
+            close: Close
+            title: Close discussion
+        debates:
+          create:
+            invalid: There was a problem creating the discussion.
+            success: Discussion successfully created.
+          destroy:
+            success: Discussion successfully deleted.
+          edit:
+            title: Edit discussion
+            update: Update discussion
+          form:
+            debate_type: discussion type
+            finite: Finite (With start and end times)
+            open: Open (No start or end times)
+          index:
+            title: Discussions
+          new:
+            create: Create discussion
+            title: New discussion
+          update:
+            invalid: There was a problem updating this discussion.
+            success: Discussion successfully updated.
+        exports:
+          comments: Comments
+      admin_log:
+        debate:
+          close: "%{user_name} closed the %{resource_name} discussion on the %{space_name} space"
+          create: "%{user_name} created the %{resource_name} discussion on the %{space_name} space"
+          update: "%{user_name} updated the %{resource_name} discussion on the %{space_name} space"
+      debate_m:
+        commented_time_ago: Commented %{time} ago
+      debates:
+        close:
+          invalid: There was a problem closing the discussion.
+          success: Discussion successfully closed.
+        close_debate_modal:
+          cancel: Cancel
+          description: What is the summary or conclusion of this discussion?
+          send: Close discussion
+        count:
+          debates_count:
+            one: "%{count} discussion"
+            other: "%{count} discussions"
+        create:
+          invalid: There was a problem creating the discussion.
+          success: Discussion successfully created.
+        debates:
+          empty: There are no discussion yet.
+          empty_filters: There are no discussions with this criteria.
+        edit:
+          back: Back
+          save: Save changes
+          title: Edit discussion
+        filters:
+          activity: My activity
+          all: All
+          category: Category
+          category_prompt: Select a category
+          commented: Commented
+          my_debates: My discussions
+          official: Official
+          origin: Origin
+          participants: Participants
+          search: Search
+          state: Status
+          state_values:
+            closed: Closed
+            open: Open
+          user_group: Groups
+        form:
+          select_a_category: Please select a category
+        index:
+          new_debate: New discussion
+        new:
+          back: Back
+          create: Create
+          title: New discussion
+        orders:
+          commented: Most commented
+          label: Order discussions by
+          random: Random order
+          recent: Most recent
+          updated: Recently updated
+        show:
+          close_debate: Close discussion
+          debate_closed: Closed
+          debate_conclusions_are: 'The discussion was closed on %{date} with these conclusions:'
+          edit_conclusions: Edit conclusions
+          edit_debate: Edit discussion
+          groups_count: Groups
+          open: Open discussion
+          participants_count: Participants
+        update:
+          invalid: There was a problem updating the discussion.
+          success: Discussion successfully updated.
+      last_activity:
+        debate_updated: 'Discussion updated:'
+        new_debate: 'New discussion:'
+      models:
+        debate:
+          fields:
+            end: End
+            end_time: End date
+            official_debate: Official discussion
+            start: Start
+            start_time: Start date
+            title: Title
+    events:
+      debates:
+        create_debate_event:
+          space_followers:
+            email_intro: |-
+              Hi,
+              A new discussion "%{resource_title}" has been created on the %{participatory_space_title} participatory space, check it out and contribute:
+            email_outro: You have received this notification because you are following the %{participatory_space_title} participatory space. You can stop receiving notifications following the previous link.
+            email_subject: New siscussion "%{resource_title}" on %{participatory_space_title}
+            notification_title: The <a href="%{resource_path}">%{resource_title}</a> discussion was created on <a href="%{participatory_space_url}">%{participatory_space_title}</a>.
+          user_followers:
+            email_intro: |-
+              Hi,
+              %{author_name} %{author_nickname}, who you are following, has created a new discussion "%{resource_title}". Check it out and contribute:
+            email_outro: You have received this notification because you are following %{author_nickname}. You can stop receiving notifications following the previous link.
+            email_subject: New discussion "%{resource_title}" by %{author_nickname}
+            notification_title: <a href="%{author_path}">%{author_name} %{author_nickname}</a> created the <a href="%{resource_path}">%{resource_title}</a> debate.
+        creation_disabled:
+          email_intro: 'Discussion creation is no longer active in %{participatory_space_title}. You can still participate in open debates from this page:'
+          email_outro: You have received this notification because you are following %{participatory_space_title}. You can stop receiving notifications following the previous link.
+          email_subject: Discussion creation disabled in %{participatory_space_title}
+          notification_title: Discussion creation is now disabled in <a href="%{participatory_space_url}">%{participatory_space_title}</a>
+        creation_enabled:
+          email_intro: 'You can now start new discussions in %{participatory_space_title}! Start participating in this page:'
+          email_outro: You have received this notification because you are following %{participatory_space_title}. You can stop receiving notifications following the previous link.
+          email_subject: Discussions now available in %{participatory_space_title}
+          notification_title: You can now start <a href="%{resource_path}">new discussions</a> in <a href="%{participatory_space_url}">%{participatory_space_title}</a>.
+        debate_closed:
+          affected_user:
+            email_intro: 'The "%{resource_title}" discussion was closed. You can read the conclusions from its page:'
+            email_outro: You have received this notification because you are following the "%{resource_title}" discussion. You can unfollow it from the previous link.
+            email_subject: The "%{resource_title}" discussion was closed
+            notification_title: The <a href="%{resource_path}">%{resource_title}</a> discussionate was closed.
+          follower:
+            email_intro: 'The "%{resource_title}" discussion was closed. You can read the conclusions from its page:'
+            email_outro: You have received this notification because you are following the "%{resource_title}" discussion. You can unfollow it from the previous link.
+            email_subject: The "%{resource_title}" discussion was closed
+            notification_title: The <a href="%{resource_path}">%{resource_title}</a> discussion was closed.
+    gamification:
+      badges:
+        commented_debates:
+          conditions:
+          - Choose an open discussion to take part in
+          description: This badge is granted when you actively participate in the different discussions by leaving your comments.
+          description_another: This participant has taken part in %{score} discussions.
+          description_own: You have participated in %{score} discussions.
+          name: Discussion
+          next_level_in: Participate in %{score} more discussions to reach the next level!
+          unearned_another: This participant has not yet taken part in any discussion.
+          unearned_own: You have not participated in any discussions yet.
+    metrics:
+      debates:
+        description: Number of discussions created
+        object: discussions
+        title: Discussions
+    statistics:
+      debates_count: Discussions
