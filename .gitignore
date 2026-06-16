@@ -33,7 +33,6 @@
 /config/master.key
 
 # Ignore 
-/config/secrets.yml
 /config/credentials.yml.enc
 
 # Ignore env configuration files
