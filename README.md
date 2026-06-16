@@ -2,7 +2,7 @@
 
 This repository contains the source code of the prototype developed for the bachelor thesis:
 
-**Development of an Interface using Decidim to Facilitate Students and Companies Collaboration on Thesis Creation**
+**Development of an Interface using Decidim to Facilitate Students and Companies Collaboration**
 
 ## Installation on Ubuntu 24.04
 
@@ -22,6 +22,7 @@ sudo apt install -y \
   libncurses-dev libffi-dev libgdbm-dev \
   postgresql postgresql-contrib libpq-dev \
   imagemagick libvips pkg-config \
+  libicu-dev \
   node-gyp
 ```
 
@@ -97,13 +98,10 @@ Create a .rbenv-vars file in the parent directory of the application:
 
 
 ```bash
-cd .. 
-cat << EOF > .rbenv-vars 
-DATABASE_HOST=localhost 
-DATABASE_USERNAME=decidim_app 
-DATABASE_PASSWORD=thepassword 
-EOF 
-cd Unifr-Thesis
+cd ~
+printf "DATABASE_HOST=localhost\nDATABASE_USERNAME=decidim_app\nDATABASE_PASSWORD=thepassword\n" > .rbenv-vars
+cat .rbenv-vars
+cd ~/Unifr-Thesis
 ```
 Replace "thepassword" with the PostgreSQL password chosen in step 2.
 
@@ -166,6 +164,8 @@ http://localhost:3000
 You should now see the home page of the Decidim organization.
 
 You can then log in with the organization administrator account created during the organization setup. If required, set the password for this administrator account before logging in.
+
+You may need to accept the invitation sent when creating the organization. At the development environment, you have Letter opener available for viewing the emails that the system sends. You can access it through the /letter_opener URL within the domain where your Rails server is running at.
 
 ## 12. Configure the platform
 
